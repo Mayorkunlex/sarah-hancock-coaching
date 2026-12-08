@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarah Hancock Nurse Coaching</title>
+<meta name="claude:search" content="A complete website for a Boston nurse coach offering free coaching sessions over Zoom. Visitors read her story, see who she helps and what sessions cover, and book a free session in a built-in day and time picker. Calm teal and white design with photos, scroll-in animations and an FAQ. Also called a coaching landing page or practice website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, trustworthy; a nurse who listens.
+   IDEA: a quiet consulting room on a sunny afternoon; small steps toward big goals.
+   PICTURE: Sarah's portrait framed by soft teal shapes that drift; a path of small steps.
+   COLOUR and TYPE: white and airy, ocean teal for actions, blush and coral warmth; Lora headings, Nunito Sans body.
+   LAYOUT: sticky nav, hero split, flowing bands to a working booking widget, FAQ, footer. */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f3f9fa;--ink:#1c2b33;--mute:#4f5f66;--teal:#0d7f86;--teal-d:#0a5f65;--mint:#dff2f3;--coral:#e46f5a;--line:#e1ecee;--card:#ffffff;--blush:#fdf0ec;--deep:#0c3b3f;--deep2:#082c2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(64px,8vw,112px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--teal);transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--teal);color:#fff}.btn.ghost{color:var(--teal);background:transparent}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px -10px #0f6b6688}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px #0006}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{flex:none}.logo b{display:block;font-family:Lora,serif;font-size:21px;line-height:1.1}.logo span{font-size:13px;color:var(--mute)}
+.links{display:flex;align-items:center;gap:30px}
+.links a:not(.btn){color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.links .btn{min-height:46px;padding:0 22px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+@media(max-width:860px){.burger{display:grid;place-items:center}.links{position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 20px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}.links.open{transform:none;opacity:1;pointer-events:auto}.links a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}.links .btn{margin-top:14px;justify-content:center}}
+</style>
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Sarah Hancock Nurse Coaching, home">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--teal)"/><path d="M11 25c4-1 6-4 9-9 2 4 5 7 9 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="12" r="2.6" fill="#fff"/></svg>
+<div><b>Sarah Hancock</b><span>Nurse Coaching</span></div>
+</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="links" id="links">
+<a href="#about">About</a><a href="#help">How I help</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+<a class="btn fill" href="#book">Book a free session</a>
+</nav>
+</div>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,#eef8f9 0%,#ffffff 100%);position:relative;padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal-d);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.hero h1{font-size:clamp(40px,5.4vw,64px);margin:22px 0 20px;line-height:1.06}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero .lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 18px}
+.note{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.shot{position:relative;aspect-ratio:4/5;max-height:600px;justify-self:center;width:100%;max-width:470px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.b1{width:78%;aspect-ratio:1;background:var(--mint);right:-14%;top:-8%;animation:drift 12s ease-in-out infinite}
+.b2{width:34%;aspect-ratio:1;background:color-mix(in srgb,var(--coral) 35%,transparent);left:-12%;bottom:6%;animation:drift 9s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(18px,-22px) scale(1.06)}}
+.frame{position:absolute;inset:0;border-radius:200px 200px 32px 32px;overflow:hidden;box-shadow:0 40px 80px -40px #0a4f4b88}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateY(-6px)}}
+.float{position:absolute;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -18px #0005;display:flex;gap:12px;align-items:center;font-size:15px;font-weight:700;animation:bob 5s ease-in-out infinite}
+.float small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.f1{left:-8%;top:16%}.f2{right:-6%;bottom:12%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none;color:var(--teal)}
+.hero .in1{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hero .in2{animation:up 1s .15s cubic-bezier(.2,.7,.2,1) both}.hero .in3{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}.hero .in4{animation:up 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:400px}.f1{left:-3%;top:auto;bottom:24%}.f2{right:-3%;bottom:5%}.float{padding:10px 14px;font-size:14px;gap:10px}.float .ic{width:36px;height:36px}}
+</style>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="pill in1"><i></i>Now welcoming new clients · Free sessions on Zoom</span>
+<h1 class="in2">Feeling like there’s <em>something more</em> you want out of life?</h1>
+<p class="lead in3">I’m Sarah, a nurse and nurse coach based in Boston. I help people navigate change, find a renewed sense of purpose and take small, steady steps toward big goals.</p>
+<div class="cta in3"><a class="btn fill" href="#book">Book your free session <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#about">Read my story</a></div>
+<p class="note in3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>No pressure, no cost. Just a conversation about what you really want.</p>
+</div>
+<div class="shot in4">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="frame"><img src="https://images.pexels.com/photos/6129501/pexels-photo-6129501.jpeg?auto=compress&w=900" alt="Smiling nurse coach"></div>
+<div class="float f1"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div>1:1 on Zoom<small>Join from anywhere</small></div></div>
+<div class="float f2"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><div>Nursing experience<small>Care you can trust</small></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.marq{background:var(--deep);color:#e6f6f6;overflow:hidden;padding:20px 0}
+.track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite;font-family:Lora,serif;font-size:22px;font-style:italic;white-space:nowrap}
+.track span{display:flex;align-items:center;gap:48px}.track span::after{content:"✦";font-style:normal;color:var(--coral);font-size:16px}
+.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Session topics"><div class="track" id="track"></div></div>
+
+<style>
+.head{max-width:680px;margin-bottom:48px;display:grid;gap:14px}.head p{color:var(--mute);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;gap:14px;align-content:start;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px #0a4f4b66;border-color:var(--teal)}
+.card .ic{width:56px;height:56px;border-radius:16px;transition:transform .5s}.card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.card h3{font-size:24px}.card p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="help">
+<div class="wrap">
+<div class="head rv"><h2>Who I help</h2><p>You don’t need to have everything figured out to move forward. My coaching is for you if you are:</p></div>
+<div class="cards">
+<article class="card rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg></span><h3>Navigating a life transition</h3><p>Kids growing up, a career shift or a whole new season, and you find yourself wondering “what’s next for me?”</p></article>
+<article class="card rv d1"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></span><h3>Searching for more purpose</h3><p>You want more direction and meaning in your days, but aren’t sure where to begin. Wanting change is the first step.</p></article>
+<article class="card rv d2"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3>Ready for healthier habits</h3><p>You want wellness goals and lifestyle changes that actually last, with support and accountability from someone who gets it.</p></article>
+</div>
+</div>
+</section>
+
+<style>
+.story{background:var(--blush)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:center}
+.pic{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 70px -40px #0a4f4b77}
+.pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.pic.in img{transform:scale(1)}
+.story .txt{display:grid;gap:18px}.story .txt p{color:var(--mute);font-size:18px}
+blockquote{margin:10px 0 0;padding:28px 30px;background:var(--card);border-radius:24px;font-family:Lora,serif;font-size:clamp(21px,2vw,25px);font-style:italic;line-height:1.45;color:var(--teal-d);position:relative}
+blockquote::before{content:"“";position:absolute;top:-28px;left:22px;font-size:90px;color:var(--coral);line-height:1}
+.creds{display:flex;flex-wrap:wrap;gap:10px}.creds span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+@media(max-width:860px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="about">
+<div class="wrap">
+<div class="pic rv"><img src="https://images.pexels.com/photos/4492135/pexels-photo-4492135.jpeg?auto=compress&w=1100" alt="Coach meeting a client over a video call"></div>
+<div class="txt">
+<h2 class="rv">My story</h2>
+<p class="rv d1">As my children grew older and more independent, I found myself wondering what was next for me. I wanted more direction, a renewed sense of purpose and a different way to use my nursing experience to help others.</p>
+<p class="rv d1">That’s what led me to nurse coaching. Along the way I learned to recognise my own fears, look honestly at what was getting in my way, and discover the power of small steps toward big goals. Now I’ve opened my own practice to support others doing the same.</p>
+<blockquote class="rv d2">You don’t have to have all the answers to start moving toward something meaningful.</blockquote>
+<div class="creds rv d3"><span>Nurse</span><span>Nurse coach</span><span>Boston, MA</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.topic{border-radius:20px;padding:26px 22px;background:var(--card);border:1px solid var(--line);display:grid;gap:12px;align-content:start;position:relative;overflow:hidden;transition:color .35s}
+.topic::before{content:"";position:absolute;inset:0;background:var(--teal);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:0}
+.topic:hover::before{transform:none}.topic:hover{color:#fff}.topic>*{position:relative;z-index:1}
+.topic b{font-size:18px;line-height:1.3}
+.topic svg{color:var(--coral)}
+@media(max-width:1000px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.topics{grid-template-columns:1fr}}
+</style>
+<section class="band">
+<div class="wrap">
+<div class="head rv"><h2>What our sessions can focus on</h2><p>Every session is shaped around you, your goals and the season you’re in.</p></div>
+<div class="topics" id="topics"></div>
+</div>
+</section>
+
+<style>
+.how{background:var(--deep);color:#fff}
+.how h2{color:inherit}.how .head p{color:#b9d9da}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;position:relative}
+.path{position:absolute;top:34px;left:8%;right:8%;height:3px;background:#ffffff26;border-radius:3px;overflow:hidden}
+.path i{display:block;height:100%;width:100%;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 1.8s .3s cubic-bezier(.2,.7,.2,1)}
+.steps.in .path i{transform:scaleX(1)}
+.step{display:grid;gap:12px;position:relative}
+.num{width:70px;height:70px;border-radius:50%;background:#fff;color:var(--teal);display:grid;place-items:center;font-family:Lora,serif;font-size:30px;font-weight:600;box-shadow:0 0 0 8px #ffffff1f}
+.step h3{font-size:23px}.step p{color:#b9d9da;font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.path{display:none}}
+</style>
+<section class="band how" id="how">
+<div class="wrap">
+<div class="head rv"><h2>How it works</h2><p>Three simple steps, at your pace.</p></div>
+<div class="steps rv" id="steps">
+<div class="path" aria-hidden="true"><i></i></div>
+<div class="step"><span class="num">1</span><h3>Book a free session</h3><p>Pick a time that suits you below. You’ll get a confirmation and your Zoom link straight away.</p></div>
+<div class="step"><span class="num">2</span><h3>Get clear on what you want</h3><p>Together we look at where you are, what matters most and what’s been getting in your way.</p></div>
+<div class="step"><span class="num">3</span><h3>Take small, steady steps</h3><p>We set goals you can keep, with motivation and accountability along the way.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
+.book .info{display:grid;gap:18px}.book .info p{color:var(--mute);font-size:18px}
+.perks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px}.perks li{display:flex;gap:12px;align-items:center;font-weight:700}
+.perks svg{flex:none;color:var(--teal)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:0 40px 80px -50px #0a4f4b66}
+.lbl{font-weight:800;font-size:15px;margin-bottom:10px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.dd{position:relative}
+.tlist{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:10;border:1.5px solid var(--line);border-radius:16px;padding:6px;background:var(--card);box-shadow:0 24px 50px -20px #0c3b3f55;display:grid;gap:2px;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.dd.open .tlist{opacity:1;transform:none;visibility:visible}
+.tlist button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:700 15px 'Nunito Sans',sans-serif;text-align:left;padding:0 12px;cursor:pointer}
+.tlist button:hover{background:var(--mint);color:var(--teal-d)}.tlist button[aria-pressed=true]{background:var(--teal);color:#fff}
+@media(max-width:560px){.pick{grid-template-columns:1fr}}
+.ddb{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px 'Nunito Sans',sans-serif;cursor:pointer;transition:border-color .2s}
+.ddb:hover,.ddb[aria-expanded=true]{border-color:var(--teal)}.ddb .ph{color:var(--mute);font-weight:600}
+.ddb svg.chev{transition:transform .25s}.ddb[aria-expanded=true] svg.chev{transform:rotate(180deg)}
+.cal{position:absolute;left:0;width:min(320px,86vw);top:calc(100% + 8px);z-index:10;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);box-shadow:0 24px 50px -20px #0c3b3f55;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.dd.open .cal{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.calh b{font-family:Lora,serif;font-size:16px}
+.nb{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.nb:hover:not([disabled]){border-color:var(--teal);color:var(--teal)}.nb[disabled]{opacity:.35;cursor:not-allowed}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.wd{font-size:12px;font-weight:800;color:var(--mute);padding:2px 0}
+.dy{height:34px;border-radius:9px;border:0;background:transparent;color:var(--ink);font:700 14px 'Nunito Sans',sans-serif;cursor:pointer;transition:.2s;position:relative}
+.dy:hover:not([disabled]){background:var(--mint);color:var(--teal-d)}
+.dy[disabled]{color:#a9b6ba;cursor:not-allowed;text-decoration:line-through;text-decoration-color:#c9d3d6}
+.dy.today::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--coral)}
+.dy[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 8px 18px -8px #0d7f8699}
+.calf{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.opt{min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:700 15px 'Nunito Sans',sans-serif;cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--teal)}.opt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.04)}
+.opt small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.fields label{display:grid;gap:6px;font-weight:800;font-size:15px}
+.fields input{font:16px 'Nunito Sans',sans-serif;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fields input:focus{border-color:var(--teal);outline:none}
+#go{width:100%;justify-content:center}#go[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.err{color:var(--coral);font-weight:700;font-size:14px;min-height:22px;margin-top:10px}
+.done{display:none;text-align:center;padding:24px 8px;gap:14px;justify-items:center}
+.done.show{display:grid;animation:up .7s cubic-bezier(.2,.7,.2,1)}
+.check{width:84px;height:84px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
+.check path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:30px}.done p{color:var(--mute);max-width:420px}
+.tiny{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}}@media(max-width:520px){.fields{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="book">
+<div class="wrap">
+<div class="info">
+<h2 class="rv">Book your free coaching session</h2>
+<p class="rv d1">Sessions are held on Zoom, so you can join from the comfort of home. Choose a day and time and you’re all set.</p>
+<ul class="perks rv d2">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Completely free, no commitment</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Instant confirmation with your Zoom link</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Friendly reminder the day before</li>
+</ul>
+</div>
+<div class="panel rv d1">
+<form id="form" novalidate>
+<div class="pick">
+<div><span class="lbl" id="dl">1. Pick a date</span>
+<div class="dd" id="dd">
+<button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="cal"><span style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ddl" class="ph">Select a date</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="cal" id="cal" role="group" aria-labelledby="dl">
+<div class="calh"><button type="button" class="nb" id="prev" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel" aria-live="polite"></b><button type="button" class="nb" id="next" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="grid7" id="wds"></div>
+<div class="grid7" id="days"></div>
+<div class="calf"><span>Available Monday to Saturday</span><span id="picked">No day picked yet</span></div>
+</div>
+</div>
+</div>
+<div><span class="lbl" id="tl">2. Pick a time <span style="font-weight:600;color:var(--mute)">(ET)</span></span>
+<div class="dd" id="tdd">
+<button type="button" class="ddb" id="tddb" aria-expanded="false" aria-controls="times"><span style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tdl" class="ph">Select a time</span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="tlist" id="times" role="group" aria-labelledby="tl"></div>
+</div>
+</div>
+</div>
+<div class="fields">
+<label>Your name<input id="nm" autocomplete="name" placeholder="First and last name"></label>
+<label>Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+</div>
+<button class="btn fill" id="go" type="submit">Choose a day and time</button>
+<p class="err" id="err" aria-live="polite"></p>
+<p class="tiny">Book up to a year ahead. Sample availability for this preview; sessions last about 45 minutes.</p>
+</form>
+<div class="done" id="done" aria-live="polite">
+<span class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg></span>
+<h3>You’re booked!</h3>
+<p id="sum"></p>
+<button class="btn ghost" id="again" type="button">Change booking</button>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.faq{background:var(--soft)}
+.faq .wrap{max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:border-color .3s}
+details[open]{border-color:var(--teal)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal);transition:transform .35s}
+details[open] .pm{transform:rotate(45deg)}
+details p{padding:0 26px 24px;color:var(--mute);animation:up .45s ease}
+</style>
+<section class="band faq" id="faq">
+<div class="wrap">
+<div class="head rv"><h2>Questions you might have</h2></div>
+<div class="rv d1" id="qs"></div>
+</div>
+</section>
+
+<style>
+.final{text-align:center}
+.final .box{background:var(--deep);color:#fff;border-radius:36px;padding:clamp(44px,6vw,80px) clamp(22px,5vw,64px);display:grid;gap:18px;justify-items:center;position:relative;overflow:hidden}
+.final .box::before,.final .box::after{content:"";position:absolute;border-radius:50%;background:#ffffff10;animation:drift 10s ease-in-out infinite}
+.final .box::before{width:360px;height:360px;left:-120px;top:-140px}.final .box::after{width:260px;height:260px;right:-80px;bottom:-110px;animation-delay:-5s}
+.final h2,.final p,.final a{position:relative}.final p{font-size:19px;max-width:560px;color:#b9d9da}
+.final .btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+</style>
+<section class="band final">
+<div class="wrap">
+<div class="box rv">
+<h2>Your next chapter can start with one small step</h2>
+<p>Let’s talk about what you really want. Your first session is on me.</p>
+<a class="btn" href="#book">Book your free session</a>
+</div>
+</div>
+</section>
+
+<style>
+footer{background:var(--deep2);color:#e6f6f6;padding:52px 0}footer .logo{color:#fff}footer .logo span{color:#9fc4c6}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+footer p{color:#9fc4c6;font-size:15px}footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer nav a{color:#e6f6f6;text-decoration:none;font-weight:700;font-size:15px}footer nav a:hover{color:var(--coral)}
+.fine{flex-basis:100%;font-size:13px;color:#9fc4c6;border-top:1px solid #ffffff1f;padding-top:20px}
+</style>
+<footer>
+<div class="wrap">
+<div><a class="logo" href="#top"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--teal)"/><path d="M11 25c4-1 6-4 9-9 2 4 5 7 9 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="12" r="2.6" fill="#fff"/></svg><div><b>Sarah Hancock</b><span>Nurse Coaching</span></div></a>
+<p style="margin-top:12px">Boston, Massachusetts · Coaching sessions on Zoom</p>
+<p>hello@sarahhancockcoaching.com <span style="font-size:13px">(sample address)</span></p></div>
+<nav aria-label="Footer"><a href="#about">About</a><a href="#help">How I help</a><a href="#how">How it works</a><a href="#book">Book</a><a href="#faq">FAQ</a></nav>
+<p class="fine">© <span id="yr"></span> Sarah Hancock Nurse Coaching. Coaching is not a substitute for medical diagnosis or treatment. Photos are placeholders.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const topics=[['Setting personal wellness goals','M12 3v4M12 17v4M3 12h4M17 12h4M12 12h.01'],['Healthy lifestyle changes','M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z'],['Motivation and accountability','M5 12.5l4 4L19 7'],['Creating sustainable habits','M4 12a8 8 0 1 0 3-6.2M4 4v4h4'],['Navigating life transitions','M4 12h12M12 6l6 6-6 6']];
+$('#topics').innerHTML=topics.map((t,i)=>`<div class="topic rv d${i%4}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t[1]}"/></svg><b>${t[0]}</b></div>`).join('');
+const words=topics.map(t=>`<span>${t[0]}</span>`).join('');
+$('#track').innerHTML=words+words;
+const qs=[['Is the first session really free?','Yes. Your first coaching session costs nothing and comes with no obligation. It’s simply a chance to talk about what you want and see if coaching feels right for you.'],['What is nurse coaching?','Nurse coaching brings a nurse’s understanding of health and wellbeing together with coaching. Rather than telling you what to do, I help you get clear on your own goals and support you as you take steps toward them.'],['Where do sessions happen?','All sessions are held over Zoom, so you can join from home, on a break or wherever you feel comfortable. You’ll receive your link as soon as you book.'],['Do I need to know exactly what I want first?','Not at all. Many people come to coaching with a feeling that something needs to change but no clear picture yet. Working that out together is part of the process.'],['Is coaching the same as medical care or therapy?','No. Coaching supports goals, habits and personal growth. It doesn’t replace care from your doctor or a mental health professional.']];
+$('#qs').innerHTML=qs.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>${q[1]}</p></details>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+const st={day:null,time:null};
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const t0=new Date();t0.setHours(0,0,0,0);
+const maxM=12;let view={y:t0.getFullYear(),m:t0.getMonth()};
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const fmt=d=>dn[d.getDay()]+' '+mn[d.getMonth()].slice(0,3)+' '+d.getDate();
+const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+$('#wds').innerHTML=['S','M','T','W','T','F','S'].map(x=>`<span class="wd">${x}</span>`).join('');
+const times=['9:00 AM','11:00 AM','1:00 PM','4:00 PM','6:30 PM'];
+const render=()=>{
+const first=new Date(view.y,view.m,1),n=new Date(view.y,view.m+1,0).getDate();
+let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+for(let d=1;d<=n;d++){const dt=new Date(view.y,view.m,d),k=key(dt);const off=dt<=t0||dt.getDay()===0;
+cells+=`<button type="button" class="dy${+dt===+t0?' today':''}" data-d="${k}" aria-pressed="${st.day===k}" aria-label="${fmt(dt)}${off?', unavailable':''}"${off?' disabled':''}>${d}</button>`}
+$('#days').innerHTML=cells;
+$('#mlabel').textContent=mn[view.m]+' '+view.y;
+const idx=(view.y-t0.getFullYear())*12+view.m-t0.getMonth();
+$('#prev').disabled=idx<=0;$('#next').disabled=idx>=maxM;
+$('#times').innerHTML=times.map(t=>`<button type="button" data-t="${t}" aria-pressed="${st.time===t}">${t}</button>`).join('');
+const day=st.day&&fromKey(st.day);
+$('#picked').textContent=day?'Picked: '+fmt(day):'No day picked yet';
+const l=$('#ddl');l.textContent=day?fmt(day)+', '+day.getFullYear():'Select a date';l.className=day?'':'ph';
+const tl=$('#tdl');tl.textContent=st.time||'Select a time';tl.className=st.time?'':'ph';
+$('#go').textContent=day&&st.time?`Confirm ${fmt(day)} at ${st.time}`:'Choose a day and time';
+$('#go').disabled=!(day&&st.time);
+};
+render();
+$('#prev').addEventListener('click',()=>{view.m--;if(view.m<0){view.m=11;view.y--}render()});
+$('#next').addEventListener('click',()=>{view.m++;if(view.m>11){view.m=0;view.y++}render()});
+const dds=[[$('#dd'),$('#ddb')],[$('#tdd'),$('#tddb')]];
+const setOpen=(i,o)=>{const [d,b]=dds[i];d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+dds.forEach(([d,b],i)=>{b.addEventListener('click',()=>{const o=!d.classList.contains('open');setOpen(0,false);setOpen(1,false);setOpen(i,o)});d.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(i,false);b.focus()}})});
+document.addEventListener('click',e=>{dds.forEach(([d],i)=>{if(!d.contains(e.target)&&e.target.isConnected)setOpen(i,false)})});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled){st.day=b.dataset.d;render();setOpen(0,false);if(!st.time){setOpen(1,true)}else $('#ddb').focus()}});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.time=b.dataset.t;render();setOpen(1,false);$('#tddb').focus()}});
+$('#form').addEventListener('submit',e=>{
+e.preventDefault();
+const nm=$('#nm').value.trim(),em=$('#em').value.trim();
+if(!nm){$('#err').textContent='Please add your name.';$('#nm').focus();return}
+if(!/^\S+@\S+\.\S+$/.test(em)){$('#err').textContent='Please add a valid email address.';$('#em').focus();return}
+$('#err').textContent='';
+const day=fromKey(st.day);
+$('#sum').textContent=`Thank you, ${nm.split(' ')[0]}. Your free session is set for ${fmt(day)}, ${day.getFullYear()} at ${st.time} ET. A confirmation with your Zoom link is on its way to ${em}, and you’ll get a reminder the day before.`;
+$('#form').style.display='none';$('#done').classList.add('show');
+});
+$('#again').addEventListener('click',()=>{$('#done').classList.remove('show');$('#form').style.display=''});
+}
+</script>
+</body>
+</html>
